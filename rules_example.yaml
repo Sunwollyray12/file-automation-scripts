@@ -1,0 +1,50 @@
+# File Automator - Example Rules Configuration
+# Edit this file to define YOUR folder paths, patterns, and actions.
+# Supports: move, rename, compress, delete
+
+watch_folders:
+  - ~/Downloads
+
+rules:
+  - name: Sort documents
+    extensions: [.pdf, .doc, .docx, .txt, .rtf, .odt, .md]
+    action: move
+    destination: ~/Documents/Sorted/Documents
+
+  - name: Sort spreadsheets
+    extensions: [.xls, .xlsx, .csv, .ods]
+    action: move
+    destination: ~/Documents/Sorted/Spreadsheets
+
+  - name: Sort images
+    extensions: [.jpg, .jpeg, .png, .gif, .bmp, .svg, .webp, .heic]
+    action: move
+    destination: ~/Documents/Sorted/Images
+
+  - name: Archive old logs
+    extensions: [.log]
+    older_than_days: 30
+    action: compress
+    destination: ~/Documents/Sorted/Archives
+    delete_original: true
+
+  - name: Clean temp files
+    extensions: [.tmp, .bak, .cache]
+    action: delete
+
+  - name: Rename screenshots
+    pattern: ^Screenshot
+    extensions: [.png]
+    action: rename
+    rename_template: screenshot_{date}_{time}{suffix}
+
+  - name: Move large videos
+    extensions: [.mp4, .mov, .avi, .mkv]
+    larger_than_mb: 100
+    action: move
+    destination: ~/Videos/Large
+
+  - name: Sort archives
+    extensions: [.zip, .rar, .7z, .tar, .gz]
+    action: move
+    destination: ~/Documents/Sorted/Archives

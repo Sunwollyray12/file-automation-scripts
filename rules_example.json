@@ -1,0 +1,51 @@
+{
+  "watch_folders": [
+    "~/Downloads"
+  ],
+  "rules": [
+    {
+      "name": "Sort documents",
+      "extensions": [
+        ".pdf",
+        ".doc",
+        ".docx",
+        ".txt"
+      ],
+      "action": "move",
+      "destination": "~/Documents/Sorted/Documents"
+    },
+    {
+      "name": "Sort images",
+      "extensions": [
+        ".jpg",
+        ".jpeg",
+        ".png",
+        ".gif",
+        ".webp"
+      ],
+      "action": "move",
+      "destination": "~/Documents/Sorted/Images"
+    },
+    {
+      "name": "Clean temp files",
+      "extensions": [
+        ".tmp",
+        ".bak",
+        ".cache"
+      ],
+      "action": "delete"
+    },
+    {
+      "name": "Sort archives",
+      "extensions": [
+        ".zip",
+        ".rar",
+        ".7z",
+        ".tar",
+        ".gz"
+      ],
+      "action": "move",
+      "destination": "~/Documents/Sorted/Archives"
+    }
+  ]
+}
